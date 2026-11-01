@@ -3,9 +3,11 @@ package com.org.microservices.eureka.client.gateway.config;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.web.server.SecurityWebFilterChain;
+import org.springframework.web.cors.reactive.CorsConfigurationSource;
 
 @Configuration
 @EnableWebFluxSecurity
@@ -16,7 +18,8 @@ public class SecurityConfigGateway {
 	
 	@Bean
 	public SecurityWebFilterChain securityWebFilterChain(
-			ServerHttpSecurity http) {
+			ServerHttpSecurity http,
+			CorsConfigurationSource corsConfigurationSource) {
 		
 		return http
 				.csrf(csrf -> csrf.disable())
@@ -25,6 +28,8 @@ public class SecurityConfigGateway {
 								"/actuator/health",
 								"/actuator/info")
 						.permitAll()
+						
+						.pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
 						.pathMatchers("/actuator/gateway/**").hasRole("ADMIN")
 						
@@ -41,6 +46,9 @@ public class SecurityConfigGateway {
 								.jwtAuthenticationConverter(
 										jwtTokenRoleConverter.jwtAuthenticationConverter())
 						)
+				)
+				.cors(cors -> 
+					cors.configurationSource(corsConfigurationSource)
 				)
 				.build();
 	}
