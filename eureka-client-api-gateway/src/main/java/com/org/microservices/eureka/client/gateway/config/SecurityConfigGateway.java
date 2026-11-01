@@ -23,6 +23,8 @@ public class SecurityConfigGateway {
 		
 		return http
 				.csrf(csrf -> csrf.disable())
+				.cors(cors -> 
+					cors.configurationSource(corsConfigurationSource))
 				.authorizeExchange(exchange -> exchange
 						.pathMatchers(
 								"/actuator/health",
@@ -46,9 +48,6 @@ public class SecurityConfigGateway {
 								.jwtAuthenticationConverter(
 										jwtTokenRoleConverter.jwtAuthenticationConverter())
 						)
-				)
-				.cors(cors -> 
-					cors.configurationSource(corsConfigurationSource)
 				)
 				.build();
 	}

@@ -4,19 +4,15 @@ import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.Ordered;
-import org.springframework.core.annotation.Order;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.reactive.CorsConfigurationSource;
-import org.springframework.web.cors.reactive.CorsWebFilter;
 import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
 
 @Configuration
-@Order(Ordered.HIGHEST_PRECEDENCE)
 public class CorsConfig {
 
 	@Bean
-	public CorsWebFilter corsWebFilter () {
+	public CorsConfigurationSource corsConfigurationSource () {
 		
 		CorsConfiguration corsConfiguration = new CorsConfiguration();
 		
@@ -33,6 +29,6 @@ public class CorsConfig {
 		
 		source.registerCorsConfiguration("/**", corsConfiguration);
 		
-		return new CorsWebFilter(source);
+		return source;
 	}
 }
