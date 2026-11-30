@@ -1,0 +1,90 @@
+
+https://awscli.amazonaws.com/AWSCLIV2.msi?utm_source=chatgpt.com
+
+aws --version
+aws-cli/2.42.7 Python/3.14.10 Windows/11 exe/AMD64
+
+where.exe aws
+C:\Program Files\Amazon\AWSCLIV2\aws.exe
+
+aws sts get-caller-identity
+
+aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
+PS C:\Users\Smile>
+
+
+===========================================================================================================
+
+Step 1: Authenticate with AWS
+
+aws login
+
+Root-user:
+https://console.aws.amazon.com/?utm_source=chatgpt.com
+
+username: devarajuc2201@gmail.com
+password: I123@S123
+
+-Create user
+dev-user
+-Add permission:
+Go to IAM → Users → dev-user.
+Open Permissions.
+Click Add permissions.
+Select Attach policies directly.
+Search for SignInLocalDevelopmentAccess.
+Select it and click Add permissions.
+
+-Verify:
+aws sts get-caller-identity
+{
+    "UserId": "192169435700",
+    "Account": "192169435700",
+    "Arn": "arn:aws:iam::192169435700:root"
+}
+
+aws configure list
+NAME       : VALUE                    : TYPE             : LOCATION
+profile    : <not set>                : None             : None
+access_key : ****************MVZG     : login            :
+secret_key : ****************+fTd     : login            :
+region     : us-east-1                : config-file      : ~/.aws/config
+
+
+aws configure set region ap-south-1
+
+aws configure get region
+ap-south-1
+
+===========================================================================================================
+
+-Go to microservices-parent 
+mvn -pl help-service -am clean package -DskipTests
+
+// to get access token:
+curl.exe -X POST "http://localhost:8180/realms/microservices/protocol/openid-connect/token" `
+-H "Content-Type: application/x-www-form-urlencoded" `
+-d "grant_type=password" `
+-d "client_id=microservices-client" `
+-d "client_secret=IqI3c1Sm9Ga5IMxXEpCtP1Q4GPmLMK0KXxQCdODvAFec8g4oPZrfqMqhIpKXxgKSdQFj8JH7Aj8JI2JwsIubGj" `
+-d "username=testuser" `
+-d "password=test123"
+
+$token = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJqU0RWWUZlMF9Xek1sUGlRSGo2TlkzajljNWh1WEViMDJ6TjZwZUZNMDFRIn0.eyJleHAiOjE3OTYwNjQ3OTgsImlhdCI6MTc5NjA2Mjk5OCwianRpIjoib25ydHJvOmNhOTI1Y2UyLTAwNWItMWRkMS05Zjk4LTc3YjQ0Y2M0ZjJjMyIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODE4MC9yZWFsbXMvbWljcm9zZXJ2aWNlcyIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiIzYTNhZGNlZS04ZDY0LTQ1ODctOTM4Yi1mMDFmYTMwN2FiMGIiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJtaWNyb3NlcnZpY2VzLWNsaWVudCIsInNpZCI6IndBbjQyVmhiUmQ1X0w0cGhqU2F0TFBteCIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiaHR0cDovL2xvY2FsaG9zdDo0MjAwIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJkZWZhdWx0LXJvbGVzLW1pY3Jvc2VydmljZXMiLCJvZmZsaW5lX2FjY2VzcyIsIkFETUlOIiwiVVNFUiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJuYW1lIjoidGVzdCB0ZXN0IiwicHJlZmVycmVkX3VzZXJuYW1lIjoidGVzdHVzZXIiLCJnaXZlbl9uYW1lIjoidGVzdCIsImZhbWlseV9uYW1lIjoidGVzdCIsImVtYWlsIjoidGVzdEBub2VtYWlsLmNvbSJ9.Ikk8UjBaEpnDU3la9f5_rRouFEEZ8m4fnJzyxiLakl017UuzFphOcBTe81EmloSZ7YIcnr2L5GQUSuUzJhdbYlwhGf6yUzml5xgYxsUXdYDfhez9aSsIe_-JeTKpWk4dNQ2I7tVPxT4y6jIN35-a1cqkhmAbL_jaE9BwleP18s0-vS6Q3Es44ke59AX0sIYHv8gZDOoB8i1SL1ASXLofgTQGNS2JchXdQOdoW6DiOncJC5YDhY2Rv-Pc_hsHzQdQOWnaapH0sD5DTWp4FajjiAP5PYQy_MwbsnSad_6m4W4ukdyh8mgsX8m3s9NYyNe0fPdzKl16uFEW_TBXwIVoeg"
+
+curl.exe -i http://localhost:8080/api/help/message `
+-H "Authorization: Bearer $token"
+(or)
+curl.exe -i -v http://localhost:8080/api/help/message `
+-H "Authorization: Bearer $token"
+
+===========================================================================================================
+
+
+
+===========================================================================================================
+
+
+
+===========================================================================================================
+
