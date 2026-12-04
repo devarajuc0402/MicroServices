@@ -80,6 +80,97 @@ curl.exe -i -v http://localhost:8080/api/help/message `
 
 ===========================================================================================================
 
+// IAM login: AWS role
+https://console.aws.amazon.com/iam/?utm_source=chatgpt.com
+1. Sign in to AWS Console.
+2. Search for IAM.
+3. Select Roles from the left navigation.
+4. Click Create role.
+
+-AWS service -> 
+Trusted entity type -> AWS service
+Service or use case ->	EC2
+Use case -> EC2
+
+-Policy ->
+AmazonSSMManagedInstanceCore
+CloudWatchAgentServerPolicy
+
+-Name the IAM role -> 
+Role name -> HelpServiceEC2Role
+Description ->	IAM role for Spring Boot Help-Service running on EC2
+Trusted entity -> EC2
+Permissions -> Two policies above
+
+
+===========================================================================================================
+
+Step 2: Check your VPC in AWS Mumbai
+Open the AWS VPC Console.
+https://console.aws.amazon.com/vpc/?utm_source=chatgpt.com
+Make sure the selected region is Asia Pacific (Mumbai) – ap-south-1.
+Select Your VPCs from the left menu.
+Check whether a Default VPC exists.
+Select Subnets and check whether that VPC has available subnets.
+
+
+===========================================================================================================
+
+Step 3: Create a security group for Help-Service EC2
+
+https://ap-south-1.console.aws.amazon.com/ec2/home?region=ap-south-1&utm_source=chatgpt.com#SecurityGroups:
+Open the EC2 Console – Mumbai.
+1. Select Security Groups → Create security group.
+2. Enter the following:
+Security group name	-> HelpServiceEC2SG
+Description	-> Security group for Help Service EC2
+VPC	-> Your Default VPC
+Inbound rules -> 
+For now, leave inbound rules empty. We'll configure application access securely when we decide how to expose the service.
+Outbound rules -> 
+Keep the default outbound rule allowing all traffic for now.
+
+3. Select Create security group.
+
+
+===========================================================================================================
+
+Step 4: Create an EC2 instance
+
+Select Launch instances and configure the following.
+
+Name -> HelpService-EC2
+AMI	-> Amazon Linux 2023
+Architecture -> 64-bit (x86)
+
+2. Instance type -> t3.small
+
+3. Key pair -> 
+Choose Proceed without a key pair. 
+We'll use AWS Systems Manager Session Manager instead of SSH, 
+provided the instance registers successfully with Systems Manager.
+
+4. Network settings
+VPC	-> Default VPC (vpc-0dab1cb98080f3b7c)
+Subnet -> Any one of your three available subnets
+Auto-assign public IP -> Enable
+Firewall -> Select existing security group
+Security group -> HelpServiceEC2SG
+
+5. Storage
+Choose the default 8 GiB or increase to 20 GiB if available and appropriate for your Docker images and logs.
+
+6. Advanced details – IAM instance profile
+Select:
+
+HelpServiceEC2Role
+
+This is important: it attaches the IAM permissions we created earlier to your EC2 instance.
+
+
+===========================================================================================================
+
+
 
 
 ===========================================================================================================
@@ -87,4 +178,7 @@ curl.exe -i -v http://localhost:8080/api/help/message `
 
 
 ===========================================================================================================
+
+
+
 
